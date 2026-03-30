@@ -300,7 +300,7 @@ const Cart: React.FC = () => {
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                         className="w-8 h-8 flex items-center justify-center hover:text-primary transition-colors"
                       >
-                        −
+                        -
                       </button>
                       <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
                       <button 

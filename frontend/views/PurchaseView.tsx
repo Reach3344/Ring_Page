@@ -842,34 +842,60 @@ const PurchaseView: React.FC = () => {
                   </h3>
 
                   {/* Order summary */}
-                  <div className="bg-primary/5 rounded-2xl p-6 mb-8">
-                    <h4 className="font-bold mb-4 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary">shopping_bag</span> Order summary
+                  <div className="mb-8 rounded-[34px] border border-slate-200 bg-[linear-gradient(180deg,#fffdfd_0%,#fff9fb_100%)] p-8 shadow-[0_24px_60px_rgba(184,154,169,0.14)] dark:border-slate-700 dark:bg-[linear-gradient(180deg,#17131f_0%,#101827_100%)]">
+                    <h4 className="heading-serif mb-8 flex items-center gap-3 text-[2rem] font-semibold text-slate-900 dark:text-white">
+                      <span className="material-symbols-outlined text-[28px] text-primary">shopping_cart</span>
+                      Order summary
                     </h4>
-                    <div className="space-y-3 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-slate-600 dark:text-slate-400">
-                          {ringData.name} ({ringData.type}, {ringData.size})
-                        </span>
-                        <span className="font-bold">${subtotal}</span>
+
+                    <div className="space-y-5 text-lg">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-slate-500 dark:text-slate-400">Subtotal (1 item)</span>
+                        <span className="text-2xl font-bold text-slate-900 dark:text-white">${subtotal}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-600 dark:text-slate-400">Shipping & handling</span>
-                        <span className="font-bold">${shipping}</span>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-slate-500 dark:text-slate-400">Shipping</span>
+                        <span className="text-2xl font-bold text-slate-900 dark:text-white">${shipping}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-600 dark:text-slate-400">Tax (estimated)</span>
-                        <span className="font-bold">${tax}</span>
-                      </div>
-                      <div className="border-t border-primary/10 pt-3 flex justify-between font-bold text-lg">
-                        <span>Total</span>
-                        <span className="text-primary">${total}</span>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-slate-500 dark:text-slate-400">Tax (est.)</span>
+                        <span className="text-2xl font-bold text-slate-900 dark:text-white">${tax}</span>
                       </div>
                     </div>
+
+                    <div className="mt-6 border-t border-slate-200 pt-6 dark:border-slate-700">
+                      <div className="flex items-end justify-between gap-4 rounded-[24px] border border-slate-100 bg-white/80 px-5 py-5 shadow-[0_14px_28px_rgba(15,23,42,0.05)] dark:border-slate-800 dark:bg-slate-900/80">
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
+                            Final amount
+                          </p>
+                          <span className="mt-2 block text-[1.8rem] font-bold text-slate-900 dark:text-white">Total</span>
+                        </div>
+                        <span className="text-[3rem] font-black leading-none text-primary">${total}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-100 bg-white/85 px-4 py-2 text-sm text-slate-400 shadow-[0_10px_24px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900/85 dark:text-slate-500">
+                      <span className="material-symbols-outlined text-[18px]">info</span>
+                      <span>Includes lifetime warranty & certificate</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        document.getElementById('payment-method-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      className="mt-8 flex w-full items-center justify-center gap-3 rounded-[22px] bg-[linear-gradient(180deg,#ff5abb_0%,#ec1380_100%)] px-6 py-5 text-lg font-bold text-white shadow-[0_18px_36px_rgba(236,19,128,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_42px_rgba(236,19,128,0.34)]"
+                    >
+                      <span>Continue to Payment</span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/18">
+                        <span className="material-symbols-outlined text-[18px]">lock</span>
+                      </span>
+                    </button>
                   </div>
 
                   {/* Payment method */}
-                  <div className="space-y-6">
+                  <div id="payment-method-section" className="space-y-6">
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">
                         Payment method

@@ -539,16 +539,16 @@ const MyRingView: React.FC = () => {
 
           {/* Right Column: Details */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="sticky top-32">
-              <span className="text-primary font-bold tracking-[0.2em] text-xs uppercase mb-2 block">
+            <div className="sticky top-32 rounded-[30px] border border-white/80 bg-[linear-gradient(180deg,#fffdfd_0%,#fff9fb_100%)] p-6 shadow-[0_24px_60px_rgba(184,154,169,0.12)] dark:border-slate-800 dark:bg-[linear-gradient(180deg,#131825_0%,#0f172a_100%)] md:p-8">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 BondKeeper · Eternal
               </span>
-              <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4 leading-tight">
+              <h1 className="mb-4 text-4xl font-black leading-tight text-slate-900 dark:text-white md:text-5xl">
                 {ringData.name}
               </h1>
               
               {/* Rating */}
-              <div className="flex items-center gap-4 mb-8">
+              <div className="mb-8 flex items-center gap-4">
                 <div className="flex text-primary">
                   <span className="material-symbols-outlined">star</span>
                   <span className="material-symbols-outlined">star</span>
@@ -559,90 +559,92 @@ const MyRingView: React.FC = () => {
                 <span className="text-sm text-slate-500 font-medium">(124 Reviews)</span>
               </div>
               
-              <p className="text-3xl font-extrabold text-primary mb-8 tracking-tight">
+              <p className="mb-10 text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
                 ${ringData.price.toLocaleString()}
               </p>
               
-              <div className="space-y-8">
+              <div className="space-y-9">
                 {/* Metal selection */}
                 <div>
-                  <span className="text-sm font-bold text-slate-900 dark:text-white mb-4 block uppercase tracking-wider">
+                  <span className="mb-4 block text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
                     Metal / Material
                   </span>
-                  <div className="flex gap-4 flex-wrap">
+                  <div className="flex flex-wrap gap-4">
                     <button 
                       onClick={() => setSelectedMetal(ringData.metal)}
-                      className={`px-6 py-3 rounded-lg border-2 flex items-center gap-2 transition-all ${
+                      className={`flex items-center gap-3 rounded-2xl border px-6 py-4 transition-all ${
                         selectedMetal === ringData.metal 
-                          ? 'border-primary bg-primary/5' 
-                          : 'border-slate-200 dark:border-slate-800 hover:border-primary/50'
+                          ? 'border-primary bg-primary/[0.08] shadow-[0_10px_24px_rgba(236,19,128,0.12)]' 
+                          : 'border-slate-200 bg-white hover:border-primary/40 dark:border-slate-700 dark:bg-slate-900'
                       }`}
                     >
-                      <div className="size-4 rounded-full bg-slate-300 border border-slate-400"></div>
-                      <span className="text-sm font-bold">{ringData.metal}</span>
+                      <div className="size-5 rounded-full border border-slate-400 bg-slate-300"></div>
+                      <span className="text-sm font-bold text-slate-900 dark:text-white">{ringData.metal}</span>
                     </button>
                     <button 
                       onClick={() => setSelectedMetal('Yellow Gold')}
-                      className={`px-6 py-3 rounded-lg border-2 flex items-center gap-2 transition-all ${
+                      className={`flex items-center gap-3 rounded-2xl border px-6 py-4 transition-all ${
                         selectedMetal === 'Yellow Gold'
-                          ? 'border-primary bg-primary/5' 
-                          : 'border-slate-200 dark:border-slate-800 hover:border-primary/50'
+                          ? 'border-primary bg-primary/[0.08] shadow-[0_10px_24px_rgba(236,19,128,0.12)]' 
+                          : 'border-slate-200 bg-white hover:border-primary/40 dark:border-slate-700 dark:bg-slate-900'
                       }`}
                     >
-                      <div className="size-4 rounded-full bg-yellow-400 border border-yellow-500"></div>
-                      <span className="text-sm font-bold">Yellow Gold</span>
+                      <div className="size-5 rounded-full border border-yellow-500 bg-yellow-400"></div>
+                      <span className="text-sm font-bold text-slate-900 dark:text-white">Yellow Gold</span>
                     </button>
                     <button 
                       onClick={() => setSelectedMetal('Rose Gold')}
-                      className={`px-6 py-3 rounded-lg border-2 flex items-center gap-2 transition-all ${
+                      className={`flex items-center gap-3 rounded-2xl border px-6 py-4 transition-all ${
                         selectedMetal === 'Rose Gold'
-                          ? 'border-primary bg-primary/5' 
-                          : 'border-slate-200 dark:border-slate-800 hover:border-primary/50'
+                          ? 'border-primary bg-primary/[0.08] shadow-[0_10px_24px_rgba(236,19,128,0.12)]' 
+                          : 'border-slate-200 bg-white hover:border-primary/40 dark:border-slate-700 dark:bg-slate-900'
                       }`}
                     >
-                      <div className="size-4 rounded-full bg-amber-100 border border-amber-300"></div>
-                      <span className="text-sm font-bold">Rose Gold</span>
+                      <div className="size-5 rounded-full border border-amber-300 bg-amber-100"></div>
+                      <span className="text-sm font-bold text-slate-900 dark:text-white">Rose Gold</span>
                     </button>
                   </div>
                 </div>
                 
                 {/* Size selection */}
                 <div>
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
                       Ring Size (US)
                     </span>
-                    <button className="text-xs font-bold text-primary underline underline-offset-4">
+                    <button className="text-sm font-bold text-slate-900 underline underline-offset-4 dark:text-white">
                       Size Guide
                     </button>
                   </div>
-                  <select 
-                    value={selectedSize}
-                    onChange={(e) => setSelectedSize(e.target.value)}
-                    className="w-full bg-transparent border-slate-200 dark:border-slate-800 rounded-lg py-3 focus:ring-primary focus:border-primary font-medium"
-                  >
-                    <option value="">Select Size</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                  </select>
+                  <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_16px_34px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-slate-900">
+                    <select 
+                      value={selectedSize}
+                      onChange={(e) => setSelectedSize(e.target.value)}
+                      className="w-full appearance-none bg-transparent px-5 py-5 text-lg font-medium text-slate-900 outline-none dark:text-white"
+                    >
+                      <option value="">Select Size</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                    </select>
+                  </div>
                 </div>
                 
                 {/* Action buttons */}
                 <div className="flex flex-col gap-4">
                   <button 
                     onClick={addToCart}
-                    className="w-full py-5 bg-primary text-white font-black text-lg rounded-lg shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all uppercase tracking-widest flex items-center justify-center gap-3"
+                    className="flex w-full items-center justify-center gap-3 rounded-[18px] bg-[linear-gradient(180deg,#ff4fb5_0%,#ec1380_100%)] py-5 text-lg font-black uppercase tracking-[0.16em] text-white shadow-[0_16px_34px_rgba(236,19,128,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(236,19,128,0.34)]"
                   >
                     <span className="material-symbols-outlined">shopping_cart</span> 
                     Add to Cart
                   </button>
                   <button
                     onClick={handleBookConsultation}
-                    className="w-full py-5 border-2 border-primary text-primary font-black text-lg rounded-lg hover:bg-primary hover:text-white transition-all uppercase tracking-widest flex items-center justify-center gap-3"
+                    className="flex w-full items-center justify-center gap-3 rounded-[18px] border border-slate-200 bg-white py-5 text-lg font-black uppercase tracking-[0.16em] text-slate-900 shadow-[0_12px_26px_rgba(15,23,42,0.06)] transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                   >
                     <span className="material-symbols-outlined">calendar_month</span> 
                     Book Consultation
@@ -650,16 +652,16 @@ const MyRingView: React.FC = () => {
                 </div>
                 
                 {/* Highlights */}
-                <div className="grid grid-cols-2 gap-4 pt-8 border-t border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center gap-3">
+                <div className="grid grid-cols-2 gap-4 border-t border-slate-200 pt-8 dark:border-slate-800">
+                  <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-900">
                     <span className="material-symbols-outlined text-primary">verified_user</span>
-                    <span className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tight">
+                    <span className="text-xs font-bold uppercase tracking-tight text-slate-600 dark:text-slate-400">
                       Lifetime Warranty
                     </span>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-900">
                     <span className="material-symbols-outlined text-primary">local_shipping</span>
-                    <span className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tight">
+                    <span className="text-xs font-bold uppercase tracking-tight text-slate-600 dark:text-slate-400">
                       Insured Overnight
                     </span>
                   </div>
